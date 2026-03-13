@@ -24,8 +24,20 @@
    - Selama pemain tidak menekan tombol bawah, "Animation" stand dimainkan sehingga membuat sprite menjadi berdiri
 
 
+# Latihan Mandiri Tutorial 5
+1. Animasi Player:
+   Animasi menggunakan spritesheet yang sudah ada sebelumnya di tutorial 3 yaitu adventurer. Implementasi animasi mengikuti tutorial.
+2. Animasi Serangga:
+   Spritesheet serangga didapat dari [Kenney](https://kenney.nl/assets/pixel-platformer) dan animasi mengunakan teknik sama. Untuk suara tabrakan menggunakan langkah-langkah di tutorial 4 namun dengan membuat efek menjadi memainkan sound effect
+3. SFX:
+   Didapatkan dari [Kenney](https://kenney.nl/assets/impact-sounds) dan di taruh pada audio stream pada tiap scene yang dimainkan oleh fungsi play ketika diubah menjadi variable oleh parent node.
+4. BGM dinamis:
+   BGM didapat dari yang ada di tutorial 5. sound streamer bisa dipindahkan posisinya dan dengan menggunakan sound listener pada player, bisa dibuat efek dinamis berdasarkan jarak player ke sumber suara.
 
 ### Referensi
+[Kenney](https://kenney.nl/assets/): Untuk mendapat asset utama.
+
 [ChatGPT](https://chatgpt.com/): Hanya untuk mendapat gambaran awal dan melakukan debugging
 
 [Dokumentasi Godot Engine](https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html): Untuk tutorial tambahan
+

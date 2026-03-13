@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dodt2i0gsbig0"]
+
+[ext_resource type="Script" uid="uid://b456ilm8slqgb" path="res://scenes/bug.gd" id="1_6msug"]
+[ext_resource type="Texture2D" uid="uid://co5pcbk8qfwvc" path="res://assets/tilemap-characters.png" id="1_xthlw"]
+[ext_resource type="AudioStream" uid="uid://bs7gf5va7lifa" path="res://assets/footstep_snow_000.ogg" id="3_ukddq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xthlw"]
+radius = 21.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6msug"]
+atlas = ExtResource("1_xthlw")
+region = Rect2(175, 50, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukddq"]
+atlas = ExtResource("1_xthlw")
+region = Rect2(151, 50, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ruug8"]
+atlas = ExtResource("1_xthlw")
+region = Rect2(199, 50, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p5gkp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6msug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukddq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ruug8")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Bug" type="Area2D" unique_id=1397316832]
+script = ExtResource("1_6msug")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1203589048]
+shape = SubResource("CircleShape2D_xthlw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=65517526]
+texture_filter = 1
+position = Vector2(1, -9.536743e-07)
+scale = Vector2(1.7916667, 1.625)
+sprite_frames = SubResource("SpriteFrames_p5gkp")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.7877966
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=234604405]
+stream = ExtResource("3_ukddq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

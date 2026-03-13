@@ -1,21 +1,70 @@
-[gd_scene format=3 uid="uid://dsyfep1odrxje"]
+[gd_scene format=4 uid="uid://dsyfep1odrxje"]
 
-[ext_resource type="PackedScene" uid="uid://ds60n6krsavle" path="res://scenes/Ground.tscn" id="1_elqb8"]
-[ext_resource type="PackedScene" uid="uid://dvlyhuf4uyjqv" path="res://scenes/player.tscn" id="2_rvslj"]
+[ext_resource type="PackedScene" uid="uid://bgyswh8io7kgu" path="res://scenes/AnimatedPlayer.tscn" id="2_rvslj"]
+[ext_resource type="AudioStream" uid="uid://q5us7thvt5fw" path="res://assets/assets_sound_bgm.wav" id="3_0bbpv"]
+[ext_resource type="Texture2D" uid="uid://0sqsqdx58mr6" path="res://assets/kenney_platformercharacters/PNG/Ground/spritesheet_gr_grass.png" id="3_rarhs"]
+[ext_resource type="PackedScene" uid="uid://dodt2i0gsbig0" path="res://scenes/Bug.tscn" id="4_rarhs"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0bbpv"]
+texture = ExtResource("3_rarhs")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[sub_resource type="TileSet" id="TileSet_c01mt"]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+sources/2 = SubResource("TileSetAtlasSource_0bbpv")
 
 [node name="Root" type="Node2D" unique_id=918599496]
-position = Vector2(6, 0)
 
-[node name="Ground" parent="." unique_id=673580990 instance=ExtResource("1_elqb8")]
-position = Vector2(296, 324)
+[node name="AnimatedPlayer" parent="." unique_id=1893851879 instance=ExtResource("2_rvslj")]
+position = Vector2(287, 431)
 
-[node name="Ground2" parent="." unique_id=1551337937 instance=ExtResource("1_elqb8")]
-position = Vector2(856, 324)
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=98564865]
+position = Vector2(85, 379)
+stream = ExtResource("3_0bbpv")
+autoplay = true
+max_distance = 1000.0
+attenuation = 0.78458416
 
-[node name="Ground3" parent="." unique_id=1648397147 instance=ExtResource("1_elqb8")]
-position = Vector2(576, 394)
+[node name="TileMap" type="TileMapLayer" parent="." unique_id=1276763742]
+tile_map_data = PackedByteArray("AAAAAAQAAgAHAAEAAAABAAQAAgAHAAEAAAACAAQAAgAHAAEAAAADAAQAAgAHAAEAAAAEAAQAAgAHAAEAAAAFAAQAAgAHAAEAAAAGAAQAAgAHAAEAAAAHAAQAAgAHAAEAAAAIAAQAAgAHAAEAAAA=")
+tile_set = SubResource("TileSet_c01mt")
 
-[node name="Player" parent="." unique_id=383165152 instance=ExtResource("2_rvslj")]
-position = Vector2(288, 199)
-walk_speed = 400
-gravity = 400.0
+[node name="Bug" parent="." unique_id=421097318 instance=ExtResource("4_rarhs")]
+position = Vector2(991, 454)
